@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>전기 회로 | 어게인 실험과학 수학학원</title>
+<meta name="description" content="스위치를 열고 닫고, 전구와 전지를 한 줄로 · 여러 갈래로 이어 보며 전기 회로를 알아보는 터치 활동">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1433; --panel:#14204a; --panel2:#1c2b5e; --line:#33467f;
+  --lamp:#ffc83d; --lamp-dark:#c9931a; --lamp-soft:#3a3420;
+  --ink:#f3f6ff; --sub:#aeb9d8; --good:#7fe0a3;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;font-weight:500}
+body{min-height:100vh;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:disabled{cursor:default}
+[hidden]{display:none!important}
+svg text{font-family:"Noto Sans KR",sans-serif;font-weight:700}
+
+header{background:var(--panel);border-bottom:3px solid var(--line);padding:10px 16px}
+.head-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;border-radius:16px;background:var(--bg);display:grid;place-items:center;flex:none}
+.titles{flex:1;min-width:0}
+.titles .brand{font-weight:700;font-size:16px;color:var(--sub);word-break:keep-all}
+.titles h1{margin:2px 0 0;font-weight:700;font-size:clamp(22px,3.8vw,36px);color:var(--lamp);line-height:1.2;word-break:keep-all}
+.share{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--lamp);color:#2a2100;font-weight:700;font-size:21px;min-height:80px;min-width:80px;padding:0 24px;border-radius:999px;box-shadow:0 5px 0 var(--lamp-dark)}
+.share:active{transform:translateY(4px);box-shadow:0 1px 0 var(--lamp-dark)}
+
+nav{max-width:1100px;margin:14px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;width:100%}
+.tab{position:relative;min-height:80px;border-radius:20px;background:var(--panel);color:var(--sub);font-weight:700;font-size:clamp(16px,2.2vw,22px);line-height:1.25;padding:8px;border:3px solid transparent;word-break:keep-all;transition:.15s}
+.tab.on{background:var(--lamp-soft);border-color:var(--lamp);color:var(--lamp)}
+.tab .star{position:absolute;top:-8px;right:-4px;width:26px;height:26px;border-radius:50%;background:var(--lamp);color:#2a2100;font-size:15px;line-height:26px;text-align:center;display:none}
+.tab.done .star{display:block;animation:pop .5s}
+
+main{max-width:1100px;margin:0 auto;padding:16px;width:100%}
+.panel{display:none;animation:fadein .3s}
+.panel.on{display:block}
+.guide{font-weight:700;font-size:clamp(18px,2.4vw,24px);margin:4px 0 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;word-break:keep-all}
+.guide .q{background:var(--lamp);color:#2a2100;border-radius:12px;padding:2px 10px;font-size:.8em}
+.msg{margin:14px auto 0;max-width:860px;min-height:72px;border-radius:20px;background:var(--panel);border:3px dashed var(--line);padding:14px 18px;font-weight:700;font-size:clamp(18px,2.4vw,23px);text-align:center;display:block;line-height:1.45;word-break:keep-all}
+.msg b{font-weight:700;color:var(--lamp)}
+.msg small{display:block;font-size:.75em;color:var(--sub)}
+.msg.good{background:#143a2d;border-color:var(--good);animation:pop .45s}
+.msg.warn{background:#3d2c14;border-color:#e0a14a;animation:shake .4s}
+.note{margin:12px auto 0;max-width:860px;text-align:center;font-weight:700;font-size:clamp(17px,2.2vw,21px);color:var(--lamp);word-break:keep-all}
+.big-btn{font-weight:700;font-size:22px;min-height:80px;padding:10px 28px;border-radius:999px;background:var(--lamp);color:#2a2100;box-shadow:0 5px 0 var(--lamp-dark);word-break:keep-all}
+.big-btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--lamp-dark)}
+.big-btn.alt{background:var(--panel2);color:var(--ink);box-shadow:0 5px 0 #0e1738}
+.row{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.stage{background:var(--panel);border:3px solid var(--line);border-radius:24px;padding:8px;text-align:center;overflow:hidden;min-width:0}
+.stage h2{margin:4px 0 6px;font-size:clamp(16px,2vw,19px);font-weight:700;color:var(--sub);word-break:keep-all}
+.stage svg{display:block;margin:0 auto;width:100%;height:auto;border-radius:16px}
+.drag{touch-action:none;cursor:grab}
+
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.chips span{font-weight:700;font-size:17px;text-align:center;padding:10px 4px;border-radius:14px;background:var(--panel);color:#6f7ca6;word-break:keep-all;line-height:1.3}
+.chips span.on{background:var(--lamp-soft);color:var(--lamp);box-shadow:inset 0 0 0 2px var(--lamp);animation:pop .4s}
+
+.meter{margin:8px 6px 4px;text-align:left;font-weight:700;font-size:clamp(16px,2vw,19px);color:var(--sub)}
+.meter .bar{height:24px;border-radius:12px;background:#0a1230;overflow:hidden;margin-top:6px}
+.meter .bar i{display:block;height:100%;width:100%;border-radius:12px;background:#4aa3df;transition:background .3s}
+.shaking{animation:jiggle .18s 6}
+@keyframes jiggle{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.smoke{animation:smoke 2.4s ease-out forwards}
+@keyframes smoke{0%{opacity:.9;transform:translateY(0)}100%{opacity:0;transform:translateY(-40px)}}
+
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.tools button{min-height:80px;border-radius:20px;background:var(--panel2);font-weight:700;font-size:clamp(17px,2.2vw,21px);border:3px solid transparent;line-height:1.25;word-break:keep-all;padding:6px}
+.tools button.on{background:var(--lamp-soft);border-color:var(--lamp);color:var(--lamp)}
+.tools button.got::after{content:" ✓";color:var(--good)}
+
+.learn{max-width:860px;margin:0 auto;text-align:center}
+.sentence{background:var(--panel);border:3px solid var(--line);border-radius:28px;padding:26px 18px;font-weight:700;font-size:clamp(22px,3.2vw,30px);line-height:1.6;word-break:keep-all}
+.sentence .blank{display:inline-block;min-width:3.2em;padding:0 10px;border-bottom:4px solid var(--lamp);color:var(--lamp)}
+.sentence .hl{color:var(--lamp)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.opts button{min-height:80px;border-radius:20px;background:var(--panel2);font-weight:700;font-size:clamp(18px,2.4vw,23px);border:3px solid transparent;word-break:keep-all;padding:6px}
+.opts button.right{background:#143a2d;border-color:var(--good);color:var(--good)}
+.opts button.wrong{background:#3d2c14;border-color:#e0a14a;opacity:.6}
+
+.quiz{max-width:760px;margin:0 auto;text-align:center}
+.qtop{display:flex;justify-content:space-between;font-weight:700;font-size:21px;color:var(--sub)}
+.qtop b{color:var(--lamp);font-weight:700}
+.qcard{margin-top:10px;background:var(--panel);border:3px solid var(--line);border-radius:28px;padding:30px 20px;font-weight:700;font-size:clamp(23px,3.4vw,32px);line-height:1.45;word-break:keep-all;min-height:150px;display:flex;align-items:center;justify-content:center}
+.ox{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.ox button{min-height:120px;border-radius:28px;font-weight:700;font-size:72px;line-height:1;color:#fff}
+.ox .o{background:#3aa0e0;box-shadow:0 6px 0 #2479b0}
+.ox .x{background:#ef6a5f;box-shadow:0 6px 0 #c4483e}
+.ox button:active{transform:translateY(4px);box-shadow:none}
+.ox button:disabled{opacity:.35}
+
+footer{margin-top:24px;background:#060c22;color:#fff;text-align:center;padding:20px 16px 26px;font-weight:700;font-size:19px;line-height:1.6;word-break:keep-all}
+footer span{white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,40px);opacity:0;background:var(--lamp);color:#2a2100;font-weight:700;font-size:20px;padding:14px 26px;border-radius:999px;z-index:70;transition:.25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+.finale{position:fixed;inset:0;z-index:58;background:rgba(5,10,30,.7);display:grid;place-items:center;padding:16px;animation:fadein .3s}
+.finale-card{background:var(--panel);border:3px solid var(--lamp);border-radius:30px;padding:28px 26px 22px;text-align:center;max-width:520px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:pop .55s}
+.finale-card h2{margin:10px 0 6px;font-weight:700;font-size:clamp(28px,4.4vw,38px);color:var(--lamp);line-height:1.3;word-break:keep-all}
+.finale-card .path{font-weight:700;font-size:20px;color:var(--sub);margin-bottom:18px;word-break:keep-all}
+
+.msg.danger{background:#4a1620;border-color:#ff5c5c;color:#ffd6d6;animation:shake .4s}
+.msg.danger b{color:#ff8080}
+.tools.two{grid-template-columns:repeat(2,1fr)}
+.tools.four{grid-template-columns:repeat(4,1fr)}
+.tools button.red{background:#4a1620;color:#ffb0b0}
+.tools button.red.on{border-color:#ff5c5c;color:#ff8080}
+.bars{max-width:620px;margin:8px auto 0}
+.bars .meter i{background:var(--lamp)}
+.bars .meter i.dim{background:#e08a3a}
+.bars .meter i.ref{background:#6f7ca6}
+.tag{display:inline-block;margin-left:6px;padding:1px 10px;border-radius:999px;background:#143a2d;color:var(--good);font-size:.85em}
+.bulb{cursor:pointer}
+
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+@media (max-width:760px){
+}
+@media (max-width:560px){
+  nav{grid-template-columns:repeat(3,1fr)}
+  .tab{font-size:17px;min-height:64px}
+  .share{font-size:16px;min-height:60px;min-width:60px;padding:0 14px;gap:5px}
+  .share svg{width:18px;height:18px}
+  .logo{width:44px;height:44px}
+  .titles .brand{font-size:13px}
+  .big-btn{font-size:19px;padding:10px 20px;min-height:68px}
+  .ox button{min-height:100px}
+  .chips{grid-template-columns:repeat(2,1fr)}
+  .chips span{font-size:15px}
+  .opts{grid-template-columns:1fr}
+  .opts button{min-height:64px}
+  .tools,.tools.four{grid-template-columns:repeat(2,1fr)}
+  .tools.two{grid-template-columns:1fr}
+  .tools button{min-height:64px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-in">
+    <div class="logo" aria-hidden="true">
+      <svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="13" r="10" fill="#ffc83d"/><path d="M13 12l2 4 2-4 2 4 2-4" fill="none" stroke="#7a5200" stroke-width="1.6" stroke-linejoin="round"/><rect x="12" y="22" width="10" height="9" rx="2" fill="#c7cede"/><path d="M12 25h10M12 28h10" stroke="#8d96ab" stroke-width="1.4"/></svg>
+    </div>
+    <div class="titles">
+      <div class="brand">어게인 실험과학 수학학원</div>
+      <h1>전기 회로</h1>
+    </div>
+    <button class="share" id="share" aria-label="공유하기">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2a2100" stroke-width="2.6" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+      <span>공유하기</span>
+    </button>
+  </div>
+</header>
+
+<nav id="tabs">
+  <button class="tab on" data-t="0">외울 문장<span class="star">✓</span></button>
+  <button class="tab" data-t="1">스위치<span class="star">✓</span></button>
+  <button class="tab" data-t="2">전구 두 개<span class="star">✓</span></button>
+  <button class="tab" data-t="3">전지 두 개<span class="star">✓</span></button>
+  <button class="tab" data-t="4">OX 퀴즈<span class="star">✓</span></button>
+</nav>
+
+<main>
+  <!-- 1. 외울 문장 -->
+  <section class="panel on" id="p0">
+    <div class="learn">
+      <div class="guide" style="justify-content:center"><span class="q">외울 문장</span></div>
+      <div class="sentence" id="whole" style="margin-bottom:14px">전기 회로 : 전기 부품을 서로 연결하여 전기가 흐르도록 한 것</div>
+      <div class="guide" style="justify-content:center"><span class="q">해 보기</span><span id="lnum">빈칸에 알맞은 낱말을 골라요 (1 / 4)</span></div>
+      <div class="sentence" id="sent"></div>
+      <div class="opts" id="opts"></div>
+      <div class="msg" id="m0">외울 문장을 소리 내어 읽고, 빈칸을 채워 보세요</div>
+      <div class="row"><button class="big-btn" id="lnext" hidden>다음 빈칸 ▶</button></div>
+    </div>
+  </section>
+
+  <!-- 2. 스위치 -->
+  <section class="panel" id="p1">
+    <div class="guide"><span class="q">해 보기</span>스위치를 눌러 닫고, 다시 눌러 열어 보세요</div>
+    <div class="stage" style="max-width:620px;margin:0 auto">
+      <h2 id="swTitle">열린 회로 : 스위치가 열려 끊어진 곳이 있어요</h2>
+      <svg id="swSvg" viewBox="0 0 400 300" aria-label="전지 · 스위치 · 꼬마전구 회로"></svg>
+      <div class="row" style="margin-top:8px"><button class="big-btn" id="swBtn">스위치 닫기</button></div>
+    </div>
+    <div class="chips" id="chips1" style="grid-template-columns:repeat(2,1fr)"><span data-c="close">닫힌 회로 : 전구가 켜짐</span><span data-c="open">열린 회로 : 전구가 꺼짐</span></div>
+    <div class="msg" id="m1">스위치를 눌러 <b>닫아</b> 보세요</div>
+  </section>
+
+  <!-- 3. 전구 두 개 -->
+  <section class="panel" id="p2">
+    <div class="guide"><span class="q">해 보기</span>전구 두 개를 잇는 방법을 골라요</div>
+    <div class="tools two" id="modes">
+      <button data-m="s">한 줄로 (직렬연결)</button>
+      <button data-m="p">두 갈래로 (병렬연결)</button>
+    </div>
+    <div class="learn" id="ask3" hidden>
+      <div class="guide" style="justify-content:center"><span class="q">예상</span><span id="ask3q"></span></div>
+      <div class="opts" id="pred3"></div>
+      <div class="row"><button class="big-btn" id="check3" hidden>확인</button></div>
+    </div>
+    <div class="stage" id="stage3" style="max-width:620px;margin:14px auto 0" hidden>
+      <h2 id="t3"></h2>
+      <svg id="bSvg" viewBox="0 -30 400 310" aria-label="꼬마전구 두 개 회로"></svg>
+      <div class="bars" id="bars3" hidden>
+        <div class="meter">전구 하나일 때 (기준)<div class="bar"><i class="ref" style="width:100%"></i></div></div>
+        <div class="meter"><span id="l3a">전구 ㉠</span><div class="bar"><i id="bar3a"></i></div></div>
+        <div class="meter"><span id="l3b">전구 ㉡</span><div class="bar"><i id="bar3b"></i></div></div>
+      </div>
+      <div class="row" style="margin-top:8px"><button class="big-btn alt" id="reseat" hidden>전구 다시 끼우기</button></div>
+    </div>
+    <div class="chips" id="chips3"><span data-c="sDim">한 줄로 : 하나일 때보다 어두움</span><span data-c="sOff">한 줄로 : 하나 풀면 모두 꺼짐</span><span data-c="pSame">두 갈래로 : 하나일 때와 비슷</span><span data-c="pOn">두 갈래로 : 하나 풀어도 켜짐</span></div>
+    <div class="msg" id="m2">위에서 <b>한 줄로</b> 또는 <b>두 갈래로</b>를 골라요</div>
+  </section>
+
+  <!-- 4. 전지 두 개 -->
+  <section class="panel" id="p3">
+    <div class="guide"><span class="q">해 보기</span>꼬마전구 하나에 전지를 이어 보세요</div>
+    <div class="tools four" id="cells">
+      <button data-k="one">전지 1개</button>
+      <button data-k="par">같은 극끼리 (병렬연결)</button>
+      <button data-k="ser">서로 다른 극끼리 (직렬연결)</button>
+      <button data-k="three" class="red">전지 3개?</button>
+    </div>
+    <div class="stage" style="max-width:620px;margin:0 auto">
+      <h2 id="t4">전지 1개</h2>
+      <svg id="cSvg" viewBox="0 -30 400 310" aria-label="전지와 꼬마전구 회로"></svg>
+      <div class="bars" id="bars4">
+        <div class="meter">전지 1개일 때 (기준)<div class="bar"><i class="ref" style="width:55%"></i></div></div>
+        <div class="meter"><span id="l4">지금 꼬마전구 밝기</span><div class="bar"><i id="bar4"></i></div></div>
+      </div>
+    </div>
+    <div class="chips" id="chips4" style="grid-template-columns:repeat(3,1fr)"><span data-c="one">전지 1개 : 기준</span><span data-c="par">같은 극끼리 : 비슷 · 더 오래</span><span data-c="ser">다른 극끼리 : 더 밝음</span></div>
+    <div class="msg" id="m3">위의 단추를 눌러 전지 잇는 방법을 바꿔 보세요</div>
+  </section>
+
+  <!-- 5. OX 퀴즈 -->
+  <section class="panel" id="p4">
+    <div class="quiz">
+      <div class="qtop"><span id="qnum">1 / 5</span><span>맞힌 문제 <b id="score">0</b>개</span></div>
+      <div class="qcard" id="qtext"></div>
+      <div class="ox"><button class="o" data-a="O" aria-label="O">O</button><button class="x" data-a="X" aria-label="X">X</button></div>
+      <div class="msg" id="m4">맞으면 O, 틀리면 X를 눌러요!</div>
+      <div class="row"><button class="big-btn" id="next" hidden>다음 문제 ▶</button></div>
+    </div>
+  </section>
+</main>
+
+<footer><span>어게인 실험과학 수학학원</span> · <span>교육문의 010.2976.5774</span></footer>
+
+<div class="finale" id="finale" hidden>
+  <div class="finale-card">
+    <svg width="72" height="72" viewBox="0 0 34 34"><circle cx="17" cy="13" r="10" fill="#ffc83d"/><path d="M13 12l2 4 2-4 2 4 2-4" fill="none" stroke="#7a5200" stroke-width="1.6" stroke-linejoin="round"/><rect x="12" y="22" width="10" height="9" rx="2" fill="#c7cede"/><path d="M12 25h10M12 28h10" stroke="#8d96ab" stroke-width="1.4"/></svg>
+    <h2>완성!<br>전기 회로를 알아냈어요</h2>
+    <div class="path">전기 회로 : 전기 부품을 서로 연결하여<br>전기가 흐르도록 한 것</div>
+    <button class="big-btn" id="finaleClose">닫기</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<canvas id="fx"></canvas>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+
+/* ---------- 소리 ---------- */
+let ac;
+function audio() { return ac = ac || new (window.AudioContext || window.webkitAudioContext)(); }
+function tone(f, d = .15, type = 'sine', at = 0, v = .18) {
+  try {
+    const a = audio(), t = a.currentTime + at, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t + d);
+  } catch (e) {}
+}
+const sfx = {
+  pop: () => { tone(520, .09, 'triangle'); tone(780, .1, 'triangle', .06); },
+  good: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .25, 'triangle', i * .09)),
+  boing: () => { tone(330, .12, 'sine', 0, .12); tone(262, .22, 'sine', .1, .12); },
+  twinkle: () => { tone(1320, .12, 'sine', 0, .12); tone(1760, .18, 'sine', .07, .1); },
+  puff: () => { tone(180, .25, 'sawtooth', 0, .05); },
+  chime: () => [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, 1.4, 'sine', i * .18, .09))
+};
+addEventListener('pointerdown', () => { try { audio().resume(); } catch (e) {} }, { once: true });
+
+/* ---------- 색종이 · 반짝이 ---------- */
+const cv = $('#fx'), cx = cv.getContext('2d');
+let parts = [], running = false;
+const COLORS = ['#ffc83d', '#fff3b0', '#ff8a3d', '#7fe0a3'];
+function resize() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
+addEventListener('resize', resize); resize();
+function burst(x, y, n = 80, star = false) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, sp = (star ? 3 : 5) + Math.random() * (star ? 4 : 9);
+    parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - (star ? 1 : 6), r: Math.random() * 6.28, vr: (Math.random() - .5) * .3,
+      s: 6 + Math.random() * 6, c: COLORS[i % COLORS.length], life: star ? 45 : 140, star });
+  }
+  if (!running) { running = true; requestAnimationFrame(loop); }
+}
+function confetti() { burst(innerWidth * .5, innerHeight * .4, 60); }
+function sparkleAt(el) { const r = el.getBoundingClientRect(); if (!r.width) return; burst(r.left + r.width / 2, r.top + r.height / 2, 18, true); }
+function drawStar(s) { cx.beginPath(); for (let i = 0; i < 10; i++) { const rr = i % 2 ? s / 2.4 : s, a = i * Math.PI / 5; cx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } cx.fill(); }
+function loop() {
+  const k = devicePixelRatio; cx.clearRect(0, 0, cv.width, cv.height);
+  parts = parts.filter(p => p.life-- > 0);
+  for (const p of parts) {
+    p.vy += p.star ? .12 : .25; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+    cx.save(); cx.translate(p.x * k, p.y * k); cx.rotate(p.r); cx.globalAlpha = Math.min(1, p.life / 30); cx.fillStyle = p.c;
+    if (p.star) drawStar(p.s * k); else cx.fillRect(-p.s * k / 2, -p.s * k / 4, p.s * k, p.s * k / 2);
+    cx.restore();
+  }
+  if (parts.length) requestAnimationFrame(loop); else { running = false; cx.clearRect(0, 0, cv.width, cv.height); }
+}
+
+/* ---------- 공통 ---------- */
+function say(el, text, kind = '') { el.className = 'msg'; void el.offsetWidth; if (kind) el.classList.add(kind); el.innerHTML = text; }
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2000); }
+let finaleShown = false;
+function done(i) {
+  const t = $$('.tab')[i];
+  if (t.classList.contains('done')) return;
+  t.classList.add('done'); sfx.good(); sparkleAt(t); confetti();
+  if (!finaleShown && $$('.tab.done').length === 5) { finaleShown = true; setTimeout(finale, 1500); }
+}
+function finale() { $('#finale').hidden = false; sfx.chime(); confetti(); }
+$('#finaleClose').onclick = () => { $('#finale').hidden = true; sfx.pop(); };
+
+$('#share').onclick = async () => {
+  const url = location.href;
+  if (navigator.share) { try { await navigator.share({ title: '전기 회로', text: '어게인 실험과학 수학학원 · 전기 회로', url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(url); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  toast('주소가 복사됐어요');
+};
+
+$$('.tab').forEach(t => t.onclick = () => {
+  $$('.tab').forEach(x => x.classList.toggle('on', x === t));
+  $$('.panel').forEach((p, i) => p.classList.toggle('on', i == t.dataset.t));
+  sfx.pop();
+});
+
+/* ---------- 회로 그림 공통 ---------- */
+const BG = '#0f1a40', NS = 'http://www.w3.org/2000/svg';
+const DEFS = `<defs><radialGradient id="glow"><stop offset="0" stop-color="#fff6c8" stop-opacity=".95"/><stop offset=".45" stop-color="#ffc83d" stop-opacity=".4"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient></defs><rect x="-10" y="-40" width="420" height="380" fill="${BG}"/>`;
+const wire = d => `<path d="${d}" fill="none" stroke="#c9d3f0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
+// 꼬마전구 : 전선(y) 위에 꽂힌 모양. 받침 아래 전선 틈을 가려 두었다가, 풀면 위로 들려 틈이 보임
+function bulb(id, x, y, name = '') {
+  return `<rect x="${x - 13}" y="${y - 5}" width="26" height="10" fill="${BG}"/>
+  <g id="${id}" class="bulb" data-x="${x}" data-y="${y}">
+    <circle id="${id}G" cx="${x}" cy="${y - 32}" r="46" fill="url(#glow)" opacity="0"/>
+    <circle id="${id}B" cx="${x}" cy="${y - 32}" r="19" fill="rgba(200,210,235,.16)" stroke="#dfe6ff" stroke-width="2.5"/>
+    <path d="M${x - 6} ${y - 14}V${y - 30}M${x + 6} ${y - 14}V${y - 30}" stroke="#9aa3ba" stroke-width="1.8"/>
+    <path id="${id}F" d="M${x - 6} ${y - 30}l2 -5 2 5 2 -5 2 5 2 -5 2 5" fill="none" stroke="#8a90a8" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="${x - 11}" y="${y - 15}" width="22" height="16" rx="3" fill="#c7cede"/>
+    <path d="M${x - 11} ${y - 10}h22M${x - 11} ${y - 5}h22" stroke="#8d96ab" stroke-width="1.6"/>
+    ${name ? `<text x="${x}" y="${y - 58}" text-anchor="middle" font-size="16" fill="#aeb9d8">${name}</text>` : ''}
+    <text id="${id}T" x="${x}" y="${y + 26}" text-anchor="middle" font-size="15" fill="#ff8a8a"></text>
+    <circle cx="${x}" cy="${y - 26}" r="34" fill="transparent"/>
+  </g>`;
+}
+// 전지 : 세운 원통, 위가 (+)극(볼록한 꼭지). 위 꼭지 끝 = yt-6, 아래 끝 = yb
+function cell(x, yt, yb) {
+  return `<rect x="${x - 6}" y="${yt - 6}" width="12" height="8" rx="2" fill="#d9dee8"/>
+  <rect x="${x - 16}" y="${yt}" width="32" height="${yb - yt}" rx="5" fill="#2f3f9e" stroke="#8fa2ff" stroke-width="2"/>
+  <text x="${x}" y="${yt + 20}" font-size="20" fill="#fff" text-anchor="middle">+</text>
+  <text x="${x}" y="${yb - 8}" font-size="22" fill="#fff" text-anchor="middle">−</text>`;
+}
+function setBulb(id, b, broken = false) {
+  const g = $(`#${id}G`), B = $(`#${id}B`), F = $(`#${id}F`);
+  g.setAttribute('opacity', b > 0 ? (.25 + .75 * b).toFixed(2) : 0);
+  g.setAttribute('r', 18 + 30 * b);
+  B.setAttribute('fill', b >= .8 ? '#ffd84a' : b > 0 ? '#d9822b' : 'rgba(200,210,235,.16)');
+  F.setAttribute('stroke', b > 0 ? '#fff3b0' : '#8a90a8');
+  if (broken) { const x = +$(`#${id}`).dataset.x, y = +$(`#${id}`).dataset.y;   // 가운데가 끊겨 양 끝이 처진 필라멘트
+    F.setAttribute('d', `M${x - 6} ${y - 30}l2 -5 2 5 L${x - 2.5} ${y - 25} M${x + 2.5} ${y - 25} L${x + 2} ${y - 30} l2 -5 2 5`); }
+}
+function lift(id, up) {
+  const g = $(`#${id}`); g.setAttribute('transform', up ? 'translate(0 -14)' : '');
+  $(`#${id}T`).textContent = up ? '풀림' : '';
+  $(`#${id}T`).setAttribute('y', +g.dataset.y + (up ? 40 : 26));
+}
+
+/* ---------- 전기 점 : (+)극에서 나와 전구를 지나 (−)극으로 ---------- */
+// loops : [{ d, v }]  d = (+)극 → … → (−)극 길, v = 1초에 움직이는 거리(0이면 멈춤)
+const DOTS = [];
+function setDots(svg, loops) {
+  let set = DOTS.find(s => s.svg === svg);
+  if (!set) { set = { svg, g: document.createElementNS(NS, 'g'), loops: [] }; DOTS.push(set); }
+  svg.querySelector('#dots').appendChild(set.g);
+  set.g.innerHTML = '';
+  set.loops = loops.map(L => {
+    const p = document.createElementNS(NS, 'path'); p.setAttribute('d', L.d); p.setAttribute('fill', 'none');
+    set.g.appendChild(p);
+    const len = p.getTotalLength(), n = Math.floor(len / 26), els = [];
+    for (let k = 0; k < n; k++) { const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', 4); c.setAttribute('fill', '#ffe27a'); set.g.appendChild(c); els.push(c); }
+    const o = { p, len, gap: len / n, off: 0, v: L.v, els };
+    placeDots(o); return o;
+  });
+  return set;
+}
+function placeDots(L) {
+  L.els.forEach((c, k) => { const pt = L.p.getPointAtLength((L.off + k * L.gap) % L.len); c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.setAttribute('opacity', L.v ? 1 : .35); });
+}
+let lastT = performance.now();
+(function run(now) {
+  const dt = Math.min(.1, (now - lastT) / 1000); lastT = now;
+  for (const s of DOTS) if (s.svg.closest('.panel.on')) for (const L of s.loops) if (L.v) { L.off = (L.off + L.v * dt) % L.len; placeDots(L); }
+  requestAnimationFrame(run);
+})(lastT);
+
+/* ---------- 1. 외울 문장 ---------- */
+const SENT = ['전기 회로', ' : 전기 ', '부품', '을 서로 ', '연결', '하여 전기가 ', '흐르도록', ' 한 것'];
+const BLANKS = [
+  { i: 0, opts: ['전구', '전기 회로', '스위치'] },
+  { i: 2, opts: ['부품', '소리', '바람'] },
+  { i: 4, opts: ['분리', '정리', '연결'] },
+  { i: 6, opts: ['멈추도록', '흐르도록', '식도록'] }
+];
+let li = 0;
+function showL() {
+  const B = BLANKS[li];
+  $('#lnum').textContent = `빈칸에 알맞은 낱말을 골라요 (${li + 1} / ${BLANKS.length})`;
+  $('#sent').innerHTML = SENT.map((w, i) => i === B.i ? '<span class="blank">?</span>' : w).join('');
+  $('#opts').innerHTML = B.opts.map(o => `<button>${o}</button>`).join('');
+  $('#lnext').hidden = true;
+  $$('#opts button').forEach(b => b.onclick = () => {
+    const ok = b.textContent === SENT[B.i];
+    if (!ok) { b.classList.add('wrong'); b.disabled = true; sfx.boing(); say($('#m0'), `<b>${b.textContent}</b>은(는) 아니에요. 다시 골라 보세요`, 'warn'); return; }
+    b.classList.add('right'); $$('#opts button').forEach(x => x.disabled = true); sfx.good(); sparkleAt(b);
+    $('#sent').innerHTML = SENT.map((w, i) => i === B.i ? `<span class="hl">${w}</span>` : w).join('');
+    if (li < BLANKS.length - 1) { say($('#m0'), `딩동댕! <b>${SENT[B.i]}</b>`, 'good'); $('#lnext').hidden = false; $('#lnext').textContent = '다음 빈칸 ▶'; }
+    else {
+      $('#sent').innerHTML = SENT.map((w, i) => BLANKS.some(x => x.i === i) ? `<span class="hl">${w}</span>` : w).join('');
+      say($('#m0'), '네 빈칸을 모두 채웠어요!<br><b>소리 내어 세 번 읽어요</b>', 'good'); done(0);
+      $('#lnext').hidden = false; $('#lnext').textContent = '처음부터 다시 ↺';
+    }
+  });
+}
+$('#lnext').onclick = () => { sfx.pop(); li = li < BLANKS.length - 1 ? li + 1 : 0; say($('#m0'), li === 0 ? '외울 문장을 소리 내어 읽고, 빈칸을 채워 보세요' : '다음 빈칸을 채워 보세요'); showL(); };
+showL();
+
+/* ---------- 2. 스위치 ---------- */
+// 전지(+)극 → 위 전선 → 전구 → 오른쪽 → 아래 스위치 → 전지(−)극
+const SW_D = 'M60 105 V60 H340 V240 H60 V195';
+$('#swSvg').innerHTML = DEFS + wire('M60 105 V60 H340 V240 H228 M172 240 H60 V195') + '<g id="dots"></g>'
+  + bulb('b2', 200, 60) + cell(60, 111, 195)
+  + `<rect x="160" y="246" width="80" height="12" rx="4" fill="#7fd36b"/>
+     <rect x="224" y="232" width="8" height="14" rx="2" fill="#d9dee8"/>
+     <g id="blade"><line x1="172" y1="240" x2="230" y2="240" stroke="#e6ebf5" stroke-width="6" stroke-linecap="round"/><circle cx="230" cy="240" r="4" fill="#ff8a3d"/></g>
+     <circle cx="172" cy="240" r="6" fill="#d9dee8"/>
+     <text x="200" y="282" text-anchor="middle" font-size="16" fill="#aeb9d8">스위치</text>
+     <text x="84" y="158" font-size="16" fill="#aeb9d8">전지</text>
+     <text x="200" y="102" text-anchor="middle" font-size="16" fill="#aeb9d8">꼬마전구</text>
+     <text id="swTag" x="200" y="170" text-anchor="middle" font-size="26" fill="#ff8a8a">열린 회로</text>`;
+const sw = { closed: false, set: setDots($('#swSvg'), [{ d: SW_D, v: 0 }]) };
+const seen1 = new Set();
+function chip(box, c, seen, total, onAll) {
+  if (seen.has(c)) return;
+  seen.add(c); const el = $(`${box} [data-c="${c}"]`); el.classList.add('on'); sparkleAt(el); sfx.twinkle();
+  if (seen.size === total) setTimeout(onAll, 900);
+}
+function drawSw() {
+  $('#blade').setAttribute('transform', sw.closed ? '' : 'rotate(-38 172 240)');
+  sw.set.loops[0].v = sw.closed ? 60 : 0; placeDots(sw.set.loops[0]);
+  setBulb('b2', sw.closed ? 1 : 0);
+  $('#swTag').textContent = sw.closed ? '닫힌 회로' : '열린 회로';
+  $('#swTag').setAttribute('fill', sw.closed ? '#7fe0a3' : '#ff8a8a');
+  $('#swTitle').textContent = sw.closed ? '닫힌 회로 : 끊어진 곳 없이 이어졌어요' : '열린 회로 : 스위치가 열려 끊어진 곳이 있어요';
+  $('#swBtn').textContent = sw.closed ? '스위치 열기' : '스위치 닫기';
+}
+function toggleSw() {
+  sw.closed = !sw.closed; sfx.pop(); drawSw();
+  if (sw.closed) { say($('#m1'), '스위치를 닫았더니 <b>닫힌 회로</b>가 되어 전구가 켜졌어요!<small>전기가 (+)극에서 나와 전구를 지나 (−)극으로 흘러요. 이제 다시 <b>열어</b> 보세요</small>', 'good'); chip('#chips1', 'close', seen1, 2, done1); }
+  else if (seen1.has('close')) { say($('#m1'), '스위치를 열었더니 끊어진 곳이 생겨 <b>열린 회로</b>가 되고, 전구가 꺼졌어요', 'good'); chip('#chips1', 'open', seen1, 2, done1); }
+  else say($('#m1'), '스위치를 눌러 <b>닫아</b> 보세요');
+}
+function done1() { done(1); say($('#m1'), '전기는 <b>끊어진 곳 없는 길</b>로만 흘러요<small>닫힌 회로에서는 전구가 켜지고, 열린 회로에서는 꺼져요</small>', 'good'); }
+$('#swBtn').onclick = toggleSw;
+$('#swSvg').addEventListener('click', e => { const p = svgPt($('#swSvg'), e); if (p.x > 150 && p.x < 250 && p.y > 190) toggleSw(); });
+function svgPt(svg, e) { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+drawSw();
+
+/* ---------- 3. 전구 두 개 ---------- */
+// 밝기 : 전구 하나 = 100 → 한 줄로(직렬) 각 약 30 · 두 갈래로(병렬) 각 약 95
+const M3 = {
+  s: { name: '한 줄로 (직렬연결)', lv: .3, ans1: '더 어둡다', ans2: '꺼진다',
+       loops: [{ d: 'M60 105 V60 H340 V240 H60 V195', v: 22 }],
+       draw: () => wire('M60 105 V60 H340 V240 H60 V195') + '<g id="dots"></g>' + bulb('b3a', 150, 60, '㉠') + bulb('b3b', 250, 60, '㉡') + cell(60, 111, 195) },
+  p: { name: '두 갈래로 (병렬연결)', lv: .95, ans1: '비슷하다', ans2: '켜져 있다',
+       loops: [{ d: 'M60 105 V60 H300 V240 H60 V195', v: 55 }, { d: 'M60 105 V60 H110 V160 H300 V240 H60 V195', v: 55 }],
+       draw: () => wire('M60 105 V60 H300 V240 H60 V195 M110 60 V160 H300') + '<g id="dots"></g>' + bulb('b3a', 205, 60, '㉠') + bulb('b3b', 205, 160, '㉡') + cell(60, 111, 195) }
+};
+const PRED1 = ['더 밝다', '더 어둡다', '비슷하다'], PRED2 = ['켜져 있다', '꺼진다'];
+const st3 = { m: null, step: 0, p1: null, p2: null, set: null, out: null };
+const seen3 = new Set(), modesDone = new Set();
+function pick3(m) {
+  Object.assign(st3, { m, step: 1, p1: null, p2: null, out: null });
+  $$('#modes button').forEach(b => b.classList.toggle('on', b.dataset.m === m)); sfx.pop();
+  const M = M3[m];
+  $('#stage3').hidden = false; $('#bars3').hidden = true; $('#reseat').hidden = true;
+  $('#t3').textContent = `${M.name} · 스위치를 닫기 전`;
+  $('#bSvg').innerHTML = DEFS + M.draw();
+  st3.set = setDots($('#bSvg'), M.loops.map(L => ({ d: L.d, v: 0 })));
+  setBulb('b3a', 0); setBulb('b3b', 0);
+  $$('#bSvg .bulb').forEach(g => g.onclick = () => unscrew(g.id));
+  ask3('전구 하나일 때와 견주면, 두 전구의 밝기는?', PRED1, v => { st3.p1 = v; $('#check3').hidden = false; });
+  say($('#m2'), '먼저 <b>예상</b>을 고르고 <b>확인</b>을 눌러요');
+}
+function ask3(q, opts, on) {
+  $('#ask3').hidden = false; $('#ask3q').textContent = q;
+  $('#pred3').style.gridTemplateColumns = `repeat(${opts.length},1fr)`;
+  $('#pred3').innerHTML = opts.map(o => `<button>${o}</button>`).join('');
+  $('#check3').hidden = true;
+  $$('#pred3 button').forEach(b => b.onclick = () => { $$('#pred3 button').forEach(x => x.classList.toggle('right', x === b)); sfx.pop(); on(b.textContent); });
+}
+function bars3() {
+  const M = M3[st3.m], v = k => st3.out ? (st3.m === 's' || st3.out === k ? 0 : M.lv) : M.lv;
+  [['a', 'b3a'], ['b', 'b3b']].forEach(([k, id]) => {
+    const b = v(id), i = $(`#bar3${k}`);
+    i.style.width = (b * 100) + '%'; i.className = b && b < .8 ? 'dim' : '';
+    $(`#l3${k}`).textContent = `전구 ${k === 'a' ? '㉠' : '㉡'} : ${b === 0 ? '꺼짐' : b < .8 ? '희미해요' : '하나일 때와 비슷해요'}`;
+    setBulb(id, b);
+  });
+  st3.set.loops.forEach((L, i) => { L.v = st3.out && (st3.m === 's' || (st3.out === 'b3a' ? i === 0 : i === 1)) ? 0 : M.loops[i].v; placeDots(L); });
+}
+$('#check3').onclick = () => {
+  const M = M3[st3.m]; st3.step = 2; sfx.pop();
+  $('#bars3').hidden = false; $('#t3').textContent = `${M.name} · 스위치를 닫았어요`; bars3();
+  const ok = st3.p1 === M.ans1;
+  const fact = st3.m === 's' ? '한 줄로 이은 두 전구는 전구 하나일 때보다 <b>어두워요</b>' : '두 갈래로 이은 두 전구는 전구 하나일 때와 밝기가 <b>거의 같아요</b>';
+  say($('#m2'), `${ok ? '예상이 맞았어요!' : `예상은 '${st3.p1}' · 실제는 '${M.ans1}'`}<br>${fact}<small>다음 예상 : 전구 하나를 풀면 나머지 전구는?</small>`, ok ? 'good' : 'warn');
+  chip('#chips3', st3.m === 's' ? 'sDim' : 'pSame', seen3, 4, done3);
+  ask3('전구 하나를 풀면 나머지 전구는?', PRED2, v => { st3.p2 = v; st3.step = 3; say($('#m2'), '이제 그림에서 <b>전구 하나를 눌러</b> 풀어 보세요'); });
+};
+function unscrew(id) {
+  if (st3.step < 3) { sfx.boing(); say($('#m2'), st3.step < 2 ? '먼저 밝기 <b>예상</b>을 고르고 <b>확인</b>을 눌러요' : '먼저 <b>나머지 전구가 어떻게 될지</b> 예상을 골라요', 'warn'); return; }
+  if (st3.out) return;
+  const M = M3[st3.m]; st3.out = id; st3.step = 4; sfx.puff();
+  lift(id, true); bars3(); $('#ask3').hidden = true; $('#reseat').hidden = false;
+  $('#t3').textContent = `${M.name} · 전구 하나를 풀었어요`;
+  const ok = st3.p2 === M.ans2;
+  const fact = st3.m === 's' ? '길이 하나라 전구를 풀면 그 자리가 끊겨 <b>둘 다 꺼져요</b>' : '전구마다 길이 따로 있어 하나를 풀어도 <b>나머지는 켜져 있어요</b>';
+  say($('#m2'), `${ok ? '예상이 맞았어요!' : `예상은 '${st3.p2}' · 실제는 '${M.ans2}'`}<br>${fact}<small>${modesDone.size ? '' : '다른 잇는 방법도 골라 보세요'}</small>`, ok ? 'good' : 'warn');
+  modesDone.add(st3.m);
+  chip('#chips3', st3.m === 's' ? 'sOff' : 'pOn', seen3, 4, done3);
+}
+function done3() { done(2); say($('#m2'), '<b>직렬연결</b> : 한 줄 · 하나일 때보다 어둡고, 하나 풀면 모두 꺼짐<br><b>병렬연결</b> : 여러 갈래 · 하나일 때와 비슷하고, 하나 풀어도 켜짐', 'good'); }
+$('#reseat').onclick = () => { if (!st3.out) return; lift(st3.out, false); st3.out = null; st3.step = 3; bars3(); $('#reseat').hidden = true; sfx.twinkle(); say($('#m2'), '전구를 다시 끼웠어요. 다른 전구도 눌러 풀어 보세요'); };
+$$('#modes button').forEach(b => b.onclick = () => pick3(b.dataset.m));
+
+/* ---------- 4. 전지 두 개 ---------- */
+// 밝기 : 전지 1개 = 기준(55) · 같은 극끼리(병렬) = 비슷 · 다른 극끼리(직렬) = 더 밝음
+const C4 = {
+  one: { name: '전지 1개', lv: .55, label: '기준',
+         loops: [{ d: 'M60 105 V60 H340 V240 H60 V195', v: 35 }],
+         draw: () => wire('M60 105 V60 H340 V240 H60 V195') + '<g id="dots"></g>' + bulb('b4', 200, 60) + cell(60, 111, 195),
+         msg: '전지 1개에 꼬마전구를 이었어요. 이 밝기가 <b>기준</b>이에요' },
+  par: { name: '같은 극끼리 (병렬연결)', lv: .55, label: '전지 1개와 비슷해요 <span class="tag">더 오래 켜져요</span>',
+         loops: [{ d: 'M50 105 V60 H340 V240 H50 V195', v: 35 }, { d: 'M110 105 V60 H340 V240 H110 V195', v: 35 }],
+         draw: () => wire('M50 105 V60 H340 V240 H50 V195 M110 105 V60 M110 195 V240') + '<g id="dots"></g>' + bulb('b4', 230, 60) + cell(50, 111, 195) + cell(110, 111, 195),
+         msg: '두 전지의 <b>(+)극끼리, (−)극끼리</b> 이었어요<br>밝기는 전지 1개와 <b>비슷하고</b>, 전구가 <b>더 오래</b> 켜져요' },
+  ser: { name: '서로 다른 극끼리 (직렬연결)', lv: .95, label: '더 밝아요',
+         loops: [{ d: 'M60 75 V45 H340 V250 H60 V215', v: 70 }],
+         draw: () => wire('M60 75 V45 H340 V250 H60 V215') + '<g id="dots"></g>' + bulb('b4', 200, 45) + cell(60, 81, 145) + cell(60, 151, 215),
+         msg: '한 전지의 <b>(+)극</b>과 다른 전지의 <b>(−)극</b>을 이었어요<br>전구가 전지 1개일 때보다 <b>더 밝아요</b>' }
+};
+const seen4 = new Set();
+function show4(k) {
+  $$('#cells button').forEach(b => b.classList.toggle('on', b.dataset.k === k)); sfx.pop();
+  if (k === 'three') {   // 실제 수업에서는 하지 않는 것 : 경고와 필라멘트가 끊어진 그림만
+    DOTS.filter(s => s.svg === $('#cSvg')).forEach(s => s.loops = []);
+    $('#cSvg').innerHTML = DEFS + `<g transform="translate(200 150) scale(3) translate(-200 -60)">${bulb('b4', 200, 60)}</g>
+      <text x="200" y="240" text-anchor="middle" font-size="18" fill="#ff8a8a">유리 안 가는 선(필라멘트)이 끊어졌어요</text>`;
+    $('#b4').classList.remove('bulb'); setBulb('b4', 0, true); $('#b4F').setAttribute('stroke', '#ff5c5c');
+    $('#t4').textContent = '전지 3개? (실제 수업에서는 하지 않아요)';
+    $('#bar4').style.width = '0%'; $('#l4').textContent = '지금 꼬마전구 밝기 : 꺼짐';
+    sfx.boing(); say($('#m3'), '<b>2.5V 꼬마전구는 전지 2개까지만! 3개면 필라멘트가 끊어져요</b><small>실제 수업에서는 하지 않아요</small>', 'danger');
+    return;
+  }
+  const C = C4[k];
+  $('#t4').textContent = C.name;
+  $('#cSvg').innerHTML = DEFS + C.draw();
+  setDots($('#cSvg'), C.loops); $('#b4').classList.remove('bulb'); setBulb('b4', C.lv);
+  $('#bar4').style.width = (C.lv * 100) + '%'; $('#l4').innerHTML = `지금 꼬마전구 밝기 : ${C.label}`;
+  say($('#m3'), C.msg, 'good');
+  chip('#chips4', k, seen4, 3, () => { done(3); say($('#m3'), '전지를 <b>서로 다른 극끼리</b> 이으면 직렬연결 · 더 밝아요<br>전지를 <b>같은 극끼리</b> 이으면 병렬연결 · 밝기는 비슷하고 더 오래 켜져요', 'good'); });
+}
+$$('#cells button').forEach(b => b.onclick = () => show4(b.dataset.k));
+(() => { const C = C4.one; $('#cSvg').innerHTML = DEFS + C.draw(); setDots($('#cSvg'), C.loops); $('#b4').classList.remove('bulb'); setBulb('b4', C.lv); $('#bar4').style.width = '55%'; $('#l4').textContent = '지금 꼬마전구 밝기 : 기준'; $('#cells [data-k="one"]').classList.add('on'); })();
+
+/* ---------- 5. OX 퀴즈 (교재 12쪽) ---------- */
+const QS = [
+  { q: '스위치를 열면 끊어진 곳이 생겨 전구가 꺼진다.', a: 'O', why: '스위치를 열면 끊어진 곳이 생긴 열린 회로가 되어 전구가 꺼져요.' },
+  { q: '전구 두 개를 직렬연결하면 전구 하나일 때보다 밝다.', a: 'X', why: '전구 두 개를 직렬연결하면 전구 하나일 때보다 어두워요.' },
+  { q: '전구를 병렬연결하면 하나를 풀어도 나머지 전구는 켜져 있다.', a: 'O', why: '병렬연결은 전구마다 길이 따로 있어 하나를 풀어도 나머지 전구는 켜져 있어요.' },
+  { q: '전지 두 개를 같은 극끼리 이은 것은 전지의 직렬연결이다.', a: 'X', why: '같은 극끼리 이은 것은 전지의 병렬연결이에요. 서로 다른 극끼리 이으면 직렬연결이에요.' },
+  { q: '집 안 전기 제품은 병렬연결이라 방 불을 꺼도 거실 텔레비전은 켜져 있다.', a: 'O', why: '집 안 전기 제품은 병렬연결이라 하나를 꺼도 나머지는 켜져 있어요.' }
+];
+let qi = 0, score = 0;
+function showQ() {
+  $('#qnum').textContent = `${qi + 1} / ${QS.length}`; $('#qtext').textContent = QS[qi].q;
+  $$('.ox button').forEach(b => b.disabled = false); $('#next').hidden = true;
+  say($('#m4'), '맞으면 O, 틀리면 X를 눌러요!');
+}
+$$('.ox button').forEach(b => b.onclick = () => {
+  const Q = QS[qi], ok = b.dataset.a === Q.a;
+  $$('.ox button').forEach(x => x.disabled = x !== b);
+  if (ok) { score++; $('#score').textContent = score; sfx.good(); sparkleAt(b); say($('#m4'), `딩동댕! 정답은 <b>${Q.a}</b><small>${Q.why}</small>`, 'good'); }
+  else { sfx.boing(); say($('#m4'), `아쉬워요! 정답은 <b>${Q.a}</b><small>${Q.why}</small>`, 'warn'); }
+  $('#next').hidden = false; $('#next').textContent = qi < QS.length - 1 ? '다음 문제 ▶' : '결과 보기 ▶';
+});
+function nextHandler() {
+  sfx.pop();
+  if (qi < QS.length - 1) { qi++; showQ(); return; }
+  if (score === QS.length) { say($('#m4'), `${QS.length}문제를 모두 맞혔어요.<br><b>전기 회로를 정확히 이해했어요</b>`, 'good'); confetti(); done(4); }
+  else say($('#m4'), `${QS.length}문제 중 <b>${score}개</b> 맞혔어요!<br><small>틀린 문제를 다시 보면 모두 맞힐 수 있어요</small>`);
+  $('#qtext').textContent = '수고했어요!'; $$('.ox button').forEach(x => x.disabled = true);
+  $('#next').textContent = '다시 풀기 ↺';
+  $('#next').onclick = () => { qi = 0; score = 0; $('#score').textContent = 0; $('#next').onclick = nextHandler; sfx.pop(); showQ(); };
+}
+$('#next').onclick = nextHandler;
+showQ();
+</script>
+</body>
+</html>
